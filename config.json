@@ -1,0 +1,34 @@
+{
+  "twitchUsername": "trashcangaming130",
+
+  "tiktokUsername": "_trashcan_gaming",
+
+  "botName": "TrashBot",
+
+  "filterEmojis": true,
+
+  "ttsEnabled": true,
+
+  "ttsVolume": 1,
+
+  "soundEffectsEnabled": true,
+
+  "aiRepliesEnabled": true,
+
+  "theme": "trashcan",
+
+  "trashBotReplies": [
+    {
+      "trigger": "hello",
+      "reply": "Welcome to the dumpster."
+    },
+    {
+      "trigger": "gg",
+      "reply": "GG, that was clean."
+    },
+    {
+      "trigger": "trash",
+      "reply": "Stay trashy."
+    }
+  ]
+}

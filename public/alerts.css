@@ -1,0 +1,126 @@
+:root {
+  --primary: #ff2faf;
+  --secondary: #8a2bff;
+  --third: #5ec9ff;
+}
+
+.theme-trashcan {
+  --primary: #ff2faf;
+  --secondary: #8a2bff;
+  --third: #5ec9ff;
+}
+
+.theme-purple {
+  --primary: #a855ff;
+  --secondary: #6b21ff;
+  --third: #ff7df2;
+}
+
+.theme-toxic {
+  --primary: #7fff00;
+  --secondary: #20d65a;
+  --third: #d84dff;
+}
+
+.theme-ice {
+  --primary: #00d9ff;
+  --secondary: #7a5cff;
+  --third: #ffffff;
+}
+
+.theme-crimson {
+  --primary: #ff2d55;
+  --secondary: #6b0f1a;
+  --third: #ffb000;
+}
+
+.theme-bucktoot {
+  --primary: #00e5ff;
+  --secondary: #8f35ff;
+  --third: #24f4d2;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#alerts {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 520px;
+  z-index: 9999;
+}
+
+.alert {
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 92%, transparent),
+    color-mix(in srgb, var(--secondary) 92%, transparent)
+  );
+  color: white;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.15;
+  border-left: 7px solid var(--third);
+  text-shadow: 0 3px 0 rgba(0,0,0,.35);
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--primary) 70%, transparent),
+    0 0 35px color-mix(in srgb, var(--secondary) 45%, transparent);
+  animation:
+    alertPop .5s ease,
+    pulseGlow 2s infinite;
+}
+
+.alert.gift::before {
+  content: "🎁 ";
+}
+
+.alert.leaving {
+  animation: alertOut .5s ease forwards;
+}
+
+@keyframes alertPop {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px) scale(.7) rotate(-2deg);
+  }
+
+  60% {
+    transform: translateY(5px) scale(1.05) rotate(1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes alertOut {
+  to {
+    opacity: 0;
+    transform: translateY(-20px) scale(.95);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.25);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}

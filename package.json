@@ -1,0 +1,72 @@
+{
+  "name": "trashcan-overlay-hub",
+  "version": "2.1.0",
+  "description": "Trashcan Gaming Stream Overlay Hub",
+  "main": "main.js",
+
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "publish": "electron-builder --publish always"
+  },
+
+  "build": {
+    "appId": "com.trashcan.overlayhub",
+
+    "productName": "Trashcan Overlay Hub",
+
+    "directories": {
+      "output": "dist"
+    },
+
+    "asarUnpack": [
+      "**/*.dll"
+    ],
+
+    "files": [
+      "**/*",
+      "!dist/*",
+      "!node_modules/.cache/*"
+    ],
+
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "OfficerFrito",
+        "repo": "trashcan-overlay-hub"
+      }
+    ],
+
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+
+      "icon": "build/icon.ico"
+    },
+
+    "nsis": {
+      "oneClick": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Trashcan Overlay Hub"
+    }
+  },
+
+  "dependencies": {
+    "electron-updater": "^6.3.9",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1",
+    "tiktok-live-connector": "^1.2.2",
+    "tmi.js": "^1.8.5"
+  },
+
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Trashcan TTS Engine</title>
+</head>
+<body>
+  <script>
+    const { ipcRenderer } = require("electron");
+
+    const queue = [];
+    let speaking = false;
+
+    ipcRenderer.on("speak", (event, data) => {
+      queue.push(data);
+      processQueue();
+    });
+
+    function processQueue() {
+      if (speaking) return;
+
+      if (queue.length === 0) {
+        speaking = false;
+        return;
+      }
+
+      speaking = true;
+
+      const data = queue.shift();
+
+      const speech = new SpeechSynthesisUtterance(data.text);
+
+      speech.volume = Number(data.volume ?? 1);
+      speech.rate = 1;
+      speech.pitch = 1;
+
+      const voices = speechSynthesis.getVoices();
+
+      const voice =
+        voices.find(v => v.lang && v.lang.startsWith("en")) ||
+        voices[0];
+
+      if (voice) {
+        speech.voice = voice;
+      }
+
+      speech.onend = () => {
+        speaking = false;
+        processQueue();
+      };
+
+      speech.onerror = () => {
+        speaking = false;
+        processQueue();
+      };
+
+      speechSynthesis.speak(speech);
+    }
+
+    speechSynthesis.onvoiceschanged = () => {
+      speechSynthesis.getVoices();
+    };
+  </script>
+</body>
+</html>
